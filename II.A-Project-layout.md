@@ -77,28 +77,17 @@ It is recommended to use placeholders in defining roles to avoid overwrite from 
 
 This will configure the different users. More information about database properties that can be configured is available [in the online documentation](https://docs.marklogic.com/REST/POST/manage/v2/users). 
 
-Below is a sample configuration of a role:
+Below is a sample configuration of a user:
 
 ```
 {
-  "role-name" : "%%mlAppName%%-role",
-  "role" : [ "rest-writer", "rest-reader" ],
-  "privilege" : [ {
-    "privilege-name" : "any-uri",
-    "action" : "http://marklogic.com/xdmp/privileges/any-uri",
-    "kind" : "execute"
-  }, {
-    "privilege-name" : "xdbc:insert-in",
-    "action" : "http://marklogic.com/xdmp/privileges/xdbc-insert-in",
-    "kind" : "execute"
-  }, {
-    "privilege-name" : "xdmp:eval-in",
-    "action" : "http://marklogic.com/xdmp/privileges/xdmp-eval-in",
-    "kind" : "execute"
-  } ]
+  "user-name": "%%mlAppName%%-user",
+  "description": "Test user for %%mlAppName%%",
+  "password": "%%mlAppName%%-password",
+  "role": ["%%mlAppName%%-role"]
 }
 ```
-Care should be taken when specifying users as these may conflict with pre-existing users.
+Care should be taken when specifying usernames as these may conflict with pre-existing users.
 
 ## ml-modules - ext
 
