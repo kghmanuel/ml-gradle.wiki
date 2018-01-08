@@ -1,9 +1,7 @@
-This section will focus on the values that can be supplied/controlled using the `build.gradle` file
+This section will focus on the values that can be supplied/controlled using the `gradle.properties` file
 
 This content is based on the 
 [factory class in ml-app-deployer](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/DefaultAppConfigFactory.java) that reads properties from a property source object (the PropertySource interface exists to hide where the properties come from - in ml-gradle, they come from the Gradle Project class, whereas in other environments, using system properties or a java.util.Properties may be desired).
-
-Defaults specified below only applies if the property is not specified in the `build.gradle` file completely.
 
 # General properties
 
