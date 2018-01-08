@@ -7,6 +7,9 @@ This section will focus on typical project layouts.
 A typical project will have at least the following resources:
 ```
 project_root
+│       build.gradle
+│       gradle.properties
+│       gradle-local.properties
 └───src
     └───main
         ├───ml-config
@@ -26,9 +29,6 @@ project_root
             │
             └───options
                     my-rest-api-search-options.xml
-    build.gradle
-    gradle.properties
-    gradle-local.properties
 ```
 
 Other directories and files can exist within the project but the above list are treated in a special way by this gradle plugin.
