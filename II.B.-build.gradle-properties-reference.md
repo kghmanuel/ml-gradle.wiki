@@ -28,12 +28,12 @@ These properties are used for connecting to the Manage app server that by defaul
 | Property  | Default value | Description | Available since
 | --- | --- | --- | --- 
 | mlManageCleanJsonPayloads || When set to true, ml-gradle will "clean" every JSON payload it sends to the Management API, thus removing any comments which are allowed by the underlying [Jackson](https://github.com/FasterXML/jackson-docs) library, but not allowed by the Management API. Defaults to false, as there's some overhead with doing this, and many projects may not wish to allow comments in their JSON payload files. |3.1.0
-| mlManageHost |%%mlHost%%| Specifies the host to connect to for Manage API operations. If not specified, mlHost is used.|
-| mlManagePassword |%%mlUsername%%| Password for the user specified by mlManageUsername. Defaults to the value of mlUsername if not specified. |
+| mlManageHost |mlHost| Specifies the host to connect to for Manage API operations. If not specified, mlHost is used.|
+| mlManagePassword |mlUsername| Password for the user specified by mlManageUsername. Defaults to the value of mlUsername if not specified. |
 | mlManagePort |8002| Specifies the port for the Manage server in MarkLogic.|
 | mlManageScheme |http| Specifies the scheme - http or https - to use when connecting to the Manage server. | 2.7.0
 | mlManageSimpleSsl |false| Use a simple SSL context when connecting to the Manage server.| 3.0.0
-| mlManageUsername |%%mlUsername%%| MarkLogic user for operations that require the MarkLogic "manage-admin" role. Used for all Management API operations except those that require the security role; mlAdminUsername is used for those (see that property for more information). |
+| mlManageUsername |mlUsername| MarkLogic user for operations that require the MarkLogic "manage-admin" role. Used for all Management API operations except those that require the security role; mlAdminUsername is used for those (see that property for more information). |
 
 # Admin server connection properties
 
@@ -41,12 +41,12 @@ These properties are used for connecting to the Admin server that by default is 
 
 | Property  | Default value | Description | Available since
 | --- | --- | --- | --- 
-| mlAdminHost |%%mlHost%%| Specifies the host to connect to for admin-required operations. |
-| mlAdminPassword |%%mlPassword%%| Password for the user specified by mlAdminUsername. |
+| mlAdminHost |mlHost| Specifies the host to connect to for admin-required operations. |
+| mlAdminPassword |mlPassword| Password for the user specified by mlAdminUsername. |
 | mlAdminPort |8001| Specifies the port for the Admin server in MarkLogic. |
 | mlAdminScheme |http| specifies the scheme - http or https - to use when connecting to the Admin server. | 2.7.0
 | mlAdminSimpleSsl |false| Use a simple SSL context when connecting to the Admin server.| 3.0.0
-| mlAdminUsername |%%mlUsername%%| MarkLogic user for connecting to the Admin server on port 8001. In addition, as of version 3.2.1, some commands in ml-gradle use this user - specifically, those for creating security resources. This is because those commands require that the MarkLogic user have the "security" role. If the user identified by mlManageUsername has the "security" role, then mlAdminUsername does not need to be set.|
+| mlAdminUsername |mlUsername| MarkLogic user for connecting to the Admin server on port 8001. In addition, as of version 3.2.1, some commands in ml-gradle use this user - specifically, those for creating security resources. This is because those commands require that the MarkLogic user have the "security" role. If the user identified by mlManageUsername has the "security" role, then mlAdminUsername does not need to be set.|
 
 # App-Services server connection properties
 
@@ -58,10 +58,10 @@ These properties are used for connecting to the App-Services server that by defa
 | mlAppServicesCertFile || Defines the certificate file to use when mlAppServicesAuthentication is set to CERTIFICATE. | 3.0.0
 | mlAppServicesCertPassword || Defines the certificate file password to use when mlAppServicesAuthentication is set to CERTIFICATE. | 3.0.0
 | mlAppServicesExternalName || Defines the external name to use when mlAppServicesAuthentication is set to KERBEROS. | 3.0.0
-| mlAppServicesPassword |%%mlPassword%%| Password for the user specified by mlAppServicesUsername. |
+| mlAppServicesPassword |mlPassword| Password for the user specified by mlAppServicesUsername. |
 | mlAppServicesPort |8000| Specifies the port for the App-Services server in MarkLogic. Used for loading modules via XCC. |
 | mlAppServicesSimpleSsl || Set to "true" to use a simple SSL connection (a simple SSL context and the "ANY" hostname verifier) when connecting to the App-Services server. See [Loading modules via SSL](https://github.com/marklogic-community/ml-gradle/wiki/Loading-modules-via-SSL) for more information on configuring an SSL connection. | 3.0.0
-| mlAppServicesUsername |%%mlUsername%%| MarkLogic user for connecting to the App-Services server. |
+| mlAppServicesUsername |mlUsername| MarkLogic user for connecting to the App-Services server. |
 
 # REST API server connection properties
 
@@ -69,8 +69,8 @@ If your application has a REST API server, these properties are used to connect 
 
 | Property  | Default value | Description | Available since
 | --- | --- | --- | --- 
-| mlRestAdminUsername |%%mlUsername%%| MarkLogic user for operations involving a client REST API, such as loading modules. Defaults to the value of mlUsername. |
-| mlRestAdminPassword |%%mlPassword%%| Password for the user specified by mlRestAdminUsername. Defaults to the value of mlPassword. |
+| mlRestAdminUsername |mlUsername| MarkLogic user for operations involving a client REST API, such as loading modules. Defaults to the value of mlUsername. |
+| mlRestAdminPassword |mlPassword| Password for the user specified by mlRestAdminUsername. Defaults to the value of mlPassword. |
 | mlRestAuthentication |DIGEST| Can be BASIC, CERTIFICATE, DIGEST, KERBEROS, or NONE. Prior to 3.0.0, this is used to choose an authentication as defined by the Java Client API's Authentication class. In version 4.x of marklogic-client-api, the Authentication class is deprecated. This property can still be used the same way it's used in 2.7.0, but it will map to the SecurityContextType enum defined in the ml-javaclient-util module. The purpose is the same - define which authentication strategy you want to use.  |2.7.0
 | mlRestCertFile || Defines the certificate file to use when mlRestAuthentication is set to CERTIFICATE. | 3.0.0
 | mlRestCertPassword || Defines the certificate file password to use when mlRestAuthentication is set to CERTIFICATE. |3.0.0
@@ -83,7 +83,7 @@ These properties specify how databases and forests (including replicas) are crea
 
 | Property  | Default value | Description | Available since
 | --- | --- | --- | --- 
-| mlContentDatabaseName |"%%mlAppName%%-content"| This property can be used to override that name. |
+| mlContentDatabaseName |"mlAppName-content"| This property can be used to override that name. |
 | mlContentForestsPerHost |3| When a content database is created, specifies the number of forests per host for it. Only applied when the database is created via the databases/content-database.json file. |
 | mlCreateForests |true| When a database is created, this controls whether ml-gradle tries to create forests for it or not. Setting this to false is useful for when you only want to update a database's settings. | 3.1.0
 | mlDatabaseGroups || Set the groups whose hosts forests should be created on for specific databases. This is a double-delimited string of the form "database-name1,group1|group2,database-name2,group2|group3|group4". This takes precedence over mlDatabaseHosts; if an entry exists for a database in both properties, it will be ignored in mlDatabaseHosts, with a warning message logged.| 3.3.0
