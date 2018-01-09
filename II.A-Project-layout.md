@@ -117,6 +117,8 @@ It's recommended that each xml configuration's name would match the `domain-name
         custom-forests.json
         single-custom-forest.json
 ```
+Unless completely necessary, we recommend creating forests using the property approach, i.e. to make use of [gradle.properties](https://github.com/kghmanuel/ml-gradle/wiki/II.B-gradle.properties-reference#database-and-forest-properties). If high level of control over forest creation is needed, the following section will help.
+
 See [the MarkLogic docs](http://docs.marklogic.com/REST/POST/manage/v2/forests) for what a forest JSON/XML file can
 contain.
 
