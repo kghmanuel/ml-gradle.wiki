@@ -44,5 +44,42 @@ NEW in version 3.2.0 - as described on the [[Configuring payloads]] page, all Gr
 
 Thus, in 3.2.0, with mlPropsAsTokens and mlReplaceTokensInModules both defaulting to true, the default behavior is that all Gradle properties are used as tokens (with "%%" as the default prefix and suffix), and these tokens will be replaced in modules if they exist. 
 
-//TODO: samples go here.
-
+# Examples
+## databases
+```
+{
+  "database-name": "%%DATABASE%%",
+  "schema-database": "%%SCHEMAS_DATABASE%%",
+  "triggers-database": "%%TRIGGERS_DATABASE%%",
+  "stemmed-searches" : true
+}
+```
+## roles
+```
+{
+  "role-name" : "%%mlAppName%%-role",
+  "role" : [ "rest-writer", "rest-reader" ],
+  "privilege" : [ {
+    "privilege-name" : "any-uri",
+    "action" : "http://marklogic.com/xdmp/privileges/any-uri",
+    "kind" : "execute"
+  }, {
+    "privilege-name" : "xdbc:insert-in",
+    "action" : "http://marklogic.com/xdmp/privileges/xdbc-insert-in",
+    "kind" : "execute"
+  }, {
+    "privilege-name" : "xdmp:eval-in",
+    "action" : "http://marklogic.com/xdmp/privileges/xdmp-eval-in",
+    "kind" : "execute"
+  } ]
+}
+```
+## user
+```
+{
+  "user-name": "%%mlAppName%%-user",
+  "description": "Test user for %%mlAppName%%",
+  "password": "%%mlAppName%%-password",
+  "role": ["%%mlAppName%%-role"]
+}
+```
