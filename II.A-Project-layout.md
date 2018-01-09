@@ -256,3 +256,7 @@ will get loaded as `/my-module/my-file.xqy` and `/my-web/my-page.html` respectiv
 But with version 3.0.0 and greater, the URI does not have the unrecognized directory name which will result in the files getting uploaded as `/my-file.xqy` and `/my-page.html`, respectively.
 
 It is recommended to use "ext" and "root" for your application code.
+
+# ml-schemas
+
+//TODO: add info here regarding TDE and other schema related stuff.
