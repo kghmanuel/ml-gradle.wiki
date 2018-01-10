@@ -35,6 +35,52 @@ Also, this doesn't work for server-side JavaScript modules yet, only XQuery. If 
 | mlReloadModules | Reloads modules by first clearing the modules database and then loading modules |
 | mlWatch | Run a loop that checks for new/modified modules every second and loads any that it finds. To ignore files that are already dirty and only process new changes, include -PignoreDirty=true . |
 
+## Loading modules through a load balancer
+
+ml-gradle by default loads modules via XCC and port 8000 - it's a bit faster than using the REST API (and as of 2.4.0 ml-gradle, the XccAssetLoader has a few more features than RestApiAssetLoader does).
+
+This is sometimes a problem when loading modules through a load balancer. The load balancer will accept HTTP traffic, but an XCC request will be rejected by MarkLogic with a 400 error message asking if the server is an XDBC server. 
+
+XCC has a fix for this - the "xcc.httpcompliant" environment property must be set to "true" - see https://help.marklogic.com/knowledgebase/article/View/32/15/load-balancing-in-marklogic . You can ensure that's always the case in Gradle by doing the following:
+```
+task setXccHttpCompliant {
+  System.setProperty("xcc.httpcompliant", "true")
+}
+
+mlDeploy.dependsOn setXccHttpCompliant
+mlLoadModules.dependsOn setXccHttpCompliant // in case someone invokes this directly
+```
+
+## Loading modules via SSL
+
+ml-gradle and its underlying libraries - ml-javaclient-util and ml-app-deployer - provide support for creating an app server with a certificate template and then, in the case of a REST API server, loading modules via an SSL connection with that server.
+
+[sample-project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project) shows an example of how this works - here are the moving parts:
+
+- A [certificate template config file](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/security/certificate-templates) defines the template configuration.
+- The [REST API server file](https://github.com/marklogic-community/ml-gradle/blob/master/examples/sample-project/src/main/ml-config/servers/rest-api-server.json) includes a reference to the SSL certificate template (see [[Referring to a resource by its ID]] for how this ID reference works).
+- The [build.gradle](https://github.com/marklogic-community/ml-gradle/blob/master/examples/sample-project/build.gradle) file adds an instance of GenerateTemporaryCertificateCommand to the mlDeploy task. This temporary certificate is then used by the REST API server (the management API offers other options for generating real certificates). Without generating this certificate, the REST API server won't be able to accept HTTP or HTTPS connections.
+- [gradle.properties](https://github.com/marklogic-community/ml-gradle/blob/master/examples/sample-project/gradle.properties) includes mlSimpleSsl=true. This tells ml-gradle to use a very basic SSLContext and SSLHostnameVerifier (basic in that they do no validation) when loading modules into a REST API server.
+
+Instead of using mlSimpleSsl, you can always configure your own SSLContext and SSLHostnameVerifier. The [AppConfig](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/AppConfig.java) instance that is stored under the key "mlAppConfig" by ml-gradle has properties named "restSslContext" and "restSslHostnameVerifier" for these objects. You can set these to anything in your build.gradle file - here's a pseudocode example:
+```
+ext {
+  def mySSLContext = write any Groovy code you want to create your own SSLContext
+  def mySSLHostnameVerifier = write any Groovy code you want to create your own SSLHostnameVerifier
+  mlAppConfig.restSslContext = mySSLContext
+  mlAppConfig.restSslHostnameVerifier = mySSLHostnameVerifier
+}
+```
+Note that SSLHostnameVerifier is a [MarkLogic Java Client class](http://docs.marklogic.com/javadoc/client/com/marklogic/client/DatabaseClientFactory.SSLHostnameVerifier.html). It includes a few built-in implementations that may suffice for you. 
+
+As of version 3.0.0, you can also manually configure the SSL components for a connection to the App-Services server:
+```
+ext {
+  mlAppConfig.appServicesSslContext = mySSLContext
+  mlAppConfig.appServicesSslHostnameVerifier = mlSSLHostnameVerifier
+}
+```
+
 # Debugging module loading
 Under the hood, ml-gradle uses the MarkLogic Client API to connect to a MarkLogic REST API server and load modules. So when you run into errors with loading modules, it's often helpful to run a quick test that uses the Client API to confirm that you can connect to your REST API server outside the scope of ml-gradle. 
 
