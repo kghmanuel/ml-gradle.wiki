@@ -14,20 +14,46 @@ This section focuses on the available properties that you can set on gradle.prop
 
 This section focuses on how the previously discussed properties can be used directly on the code and configuration within the project. This includes examples on how to do so.
 
-Unfinished sections:
+[III. Gradle tasks and user credentials](https://github.com/kghmanuel/ml-gradle/wiki/III.-Gradle-tasks-and-user-credentials)
 
-III. Task list
-- This is currently lacking. Although 'gradle tasks' can provide this, an indepth discussion and a searchable page will be of great help to users.
-- This will include details about corb, dmsdk, etc.
+This section focuses on how some of the tasks can be executed by a user with non-admin role. This enables a project to secure and allocate responsibilities to different people.
 
-IV. Special concerns (could us a better name)
-- This section will focus on the content regarding SSL, load balancer, etc.
-- This will also track which features are available at what versions. This stems from the various sections mentioning versions of gradle and such in the current documentation.
-- This will also contain details about IDE’s and such
+[III.A](https://github.com/kghmanuel/ml-gradle/wiki/III.A-tasks-for-ml‐config), [III.B](https://github.com/kghmanuel/ml-gradle/wiki/III.B-tasks-for-ml‐modules), [III.C](https://github.com/kghmanuel/ml-gradle/wiki/III.C-tasks-for-ml‐schemas),
+ and [III.D](https://github.com/kghmanuel/ml-gradle/wiki/III.D-Other-tasks) covers the different gradle tasks currently available.
 
-V. Extending
-- This section will contain details about writing your own tasks and other gradle commands
-- This section can also include details about ignoring commands
+Unfinished sections and target content from original wiki:
 
-VI. Other concerns
-- e.g. porting from roxy
+IV. How the plugin works
+How ml gradle works
+Ignoring commands
+Configuring ml gradle
+Referring to a resource by its ID
+ml gradle 1 tasks
+Upgrading ml gradle
+Offline support
+Writing a task that talks to a different port
+Writing your own command
+Writing your own management task
+Generating Eclipse files
+Setup Test Resources
+SSL with Manage and Admin servers
+Referring to a resource by its ID
+
+V. MarkLogic Features
+Configuring failover
+Flexible Replication
+REST API with basic auth
+
+VI. Tool integration
+Content Pump and Gradle
+Corb and Gradle
+DMSDK Tasks
+Exporting data
+Exporting resources
+Groovy shell integration
+Preparing REST API dependencies
+
+VII. ml-roxy to ml-gradle migration guide
+FAQ for Roxy users
+Migrating a Roxy project to ml gradle
+Loading modules on a Roxy project
