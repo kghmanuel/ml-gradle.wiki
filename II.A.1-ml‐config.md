@@ -235,6 +235,8 @@ The rest-api-server.json file uses a special token that references the ID of a c
 
 The downside to this approach is that you cannot run a task that updates the server if that task does not also run a command to create/update the certificate template; otherwise, ml-gradle will not have a value with which to replace the token. 
 
+See [the MarkLogic docs](https://docs.marklogic.com/REST/POST/manage/v2/servers) for what a server JSON/XML file can contain.
+
 ## tasks
 
 See [the MarkLogic docs](http://docs.marklogic.com/REST/POST/manage/v2/tasks) for what a scheduled task JSON/XML file can contain.
