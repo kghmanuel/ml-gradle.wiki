@@ -19,6 +19,10 @@ These properties are used by a variety of tasks and commands.
 | mlTokenSuffix || when mlPropsAsTokens is set to true, the default suffix is "%%". Set this property to override that suffix.| 3.2.0
 | mlUsername |admin| The default MarkLogic username for any call to MarkLogic. Depending on the task, can be overridden by mlRestAdminUsername, mlManageUsername, mlAppServicesUsername, or mlAdminUsername. |
 
+## Encrypting Passwords
+
+Instead of storing these passwords in plaintext in gradle.properties though, you may want to retrieve them from a location where they're encrypted. A common solution for this with Gradle is to use [this Gradle credentials plugin](https://github.com/etiennestuder/gradle-credentials-plugin) for storing and retrieving encrypted credentials. [Googling on "gradle encrypted passwords"](https://www.google.com/search?q=gradle+encrypted+passwords) will return some other solutions too. 
+
 # Manage server connection properties
 
 These properties are used for connecting to the Manage app server that by default is on port 8002.
