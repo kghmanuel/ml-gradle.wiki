@@ -8,18 +8,30 @@ Smaller commands can be used to deploy specific sub-folders of this main folder.
 
 ## alert
 ```
-alert
-└───configs
-    │   another-alert-config.xml
-    │   sample-alert-config.xml
-    │
-    ├───sample-alert-config-actions
-    │       log-alert.xml
-    │
-    └───sample-alert-config-rules
-            sample-rule.xml
+ml-config
+├───alert
+│   └───configs
+│       │   another-alert-config.xml
+│       │   sample-alert-config.xml
+│       │
+│       ├───sample-alert-config-actions
+│       │       log-alert.xml
+│       │
+│       └───sample-alert-config-rules
+│               sample-rule.xml
+│
+└───databases
+    └───content-database
+        └───alert
+            └───configs
+                │   sample-alert-config.xml
+                ├───sample-alert-config-actions
+                │       log-alert.xml
+                │
+                └───sample-alert-config-rules
+                       sample-rule.xml
 ```
-This folder is used to configure [alerting applications in MarkLogic.](https://docs.marklogic.com/guide/search-dev/alerts). A working example is available in the [examples](https://github.com/marklogic-community/ml-gradle/tree/master/examples/alert-project) of this project.
+This folder is used to configure [alerting applications in MarkLogic.](https://docs.marklogic.com/guide/search-dev/alerts). An [example project](https://github.com/marklogic-community/ml-gradle/tree/master/examples/alert-project), and an example of [database-specific alerting](https://github.com/marklogic-community/ml-app-deployer/tree/master/src/test/resources/sample-app/alert-config/databases) are available
 
 Some naming conventions are expected. An alert's rules need to be added inside a folder of the same name with suffix of "-rules" while an alert's actions can be declared inside a folder of the same name with suffix of "-actions" as shown above.
 
@@ -63,13 +75,25 @@ Additionally, files that does not end with '.json' and '.xml' are ignored.
 
 This will configure databases to be created. A minimum requirement is to specify the `database-name`. More information about database properties that can be configured is available [in the online documentation](https://docs.marklogic.com/REST/POST/manage/v2/databases). 
 
+If your application deploys a REST API server, ml-gradle will look for "./databases/content-database.json" as the content database to use for this REST API server. This allows for the database to be created with a certain number of forests before the call to /v1/rest-apis. 
+
+Note that some resources can be defined in directories under "./databases/(name of database)" - see this [ml-app-deployer Wiki page](https://github.com/marklogic-community/ml-app-deployer/wiki/Deploying-resources-to-databases) for more information. 
+
 ## flexrep
 ```
-flexrep
-└───configs
-    │   flexrep-example-domain.xml
-    └───flexrep-example-domain-targets
-            target-1.xml
+ml-config
+├───flexrep
+│   └───configs
+│       │   flexrep-example-domain.xml
+│       └───flexrep-example-domain-targets
+│               target-1.xml
+└───databases
+    └───content-database
+        └───flexrep
+            └───configs
+                │   flexrep-example-domain.xml
+                └───flexrep-example-domain-targets
+                        target-1.xml
 ```
 ### configs
 
@@ -132,6 +156,9 @@ contain.
 ├───amps
 │       amp-1.json
 │
+├───certificate-authorities
+│       template-1.xml
+│
 ├───certificate-templates
 │       template-1.xml
 │
@@ -144,6 +171,12 @@ contain.
 ├───protected-collections
 │       my-collection.json
 │
+├───protected-paths
+│       my-path.json
+│
+├───query-rolesets
+│       my-path.json
+│
 ├───roles
 │       my-app-role.json
 │
@@ -154,7 +187,7 @@ contain.
 
 Amps are used to elevate execution privileges for a particular function. See [the MarkLogic docs](http://docs.marklogic.com/REST/POST/manage/v2/amps) for what an amp JSON/XML file can contain.
 
-### certificate-authority
+### certificate-authorities
 
 See [the MarkLogic docs](https://docs.marklogic.com/REST/POST/manage/v2/certificate-authorities) for details.
 
@@ -181,9 +214,9 @@ path JSON/XML file can contain.
 
 Note that these protected paths apply to the entire cluster and not just a single application. Make sure that these paths do not overlap with other applications hosted or that the application is the only one hosted in the target cluster.
 
-### query-role-sets
+### query-rolesets
 
-See [the MarkLogic docs](https://docs.marklogic.com/REST/POST/manage/v2/query-rolesets) for what a query role set JSON/XML file can contain.
+See [the MarkLogic docs](https://docs.marklogic.com/REST/POST/manage/v2/query-rolesets) for what a query roleset JSON/XML file can contain.
 
 ### roles
 This will configure the different roles that the application is expected to use. More information about database properties that can be configured is available [in the online documentation](https://docs.marklogic.com/REST/POST/manage/v2/roles). 
@@ -208,16 +241,29 @@ See [the MarkLogic docs](http://docs.marklogic.com/REST/POST/manage/v2/tasks) fo
 
 ## temporal
 ```
-temporal
-├───axes
-│       temporal-system-axis.json
-│       temporal-valid-axis.json
-│
-└───collections
-    │   temporal-collection.json
-    │
-    └───lsqt
-            temporal-collection.json
+ml-config
+├───temporal
+│   ├───axes
+│   │       temporal-system-axis.json
+│   │       temporal-valid-axis.json
+│   │
+│   └───collections
+│       │   temporal-collection.json
+│       │
+│       └───lsqt
+│               temporal-collection.json
+└───databases
+    └───content-database
+        └───temporal
+            ├───axes
+            │       temporal-system-axis.json
+            │       temporal-valid-axis.json
+            │
+            └───collections
+                │   temporal-collection.json
+                │
+                └───lsqt
+                        temporal-collection.json
 ```
 See [the MarkLogic docs](https://docs.marklogic.com/REST/POST/manage/v2/databases/[id-or-name]/temporal/axes) for what a temporal axis JSON/XML file can contain.
 See [the MarkLogic docs](https://docs.marklogic.com/REST/POST/manage/v2/databases/[id-or-name]/temporal/collections) for what a temporal collection JSON/XML file can contain.
@@ -226,3 +272,26 @@ See [the MarkLogic docs](https://docs.marklogic.com/REST/PUT/manage/v2/databases
 ## triggers
 
 See [the MarkLogic docs](https://docs.marklogic.com/REST/POST/manage/v2/databases/[id-or-name]/triggers) for what a triggers JSON/XML file can contain.
+
+## view-schemas
+```
+ml-config
+├───view-schemas
+│   │       my-schema.json
+│   │
+│   └───my-schema
+│       my-view.json
+│
+└───databases
+    └───content-database
+        └───view-schemas
+            │       my-schema.json
+            │
+            └───my-schema
+                    my-view.json
+```
+These refer to [SQL Schemas and Views](http://docs.marklogic.com/REST/management/sql-schemas-and-views). This is different from Template Driven Extraction (TDE) which is handled in ml-schemas.
+
+For each view schema that ml-gradle processes in this directory, it will look for a directory with a name of "(view schema name)-views". If it finds such a directory, it will process each file within the directory as a SQL view. This `view schema name` refers to the `view-schema-name` property within the JSON/XML file and not the file name.
+
+In [this example](https://github.com/marklogic-community/ml-gradle/tree/master/examples/sample-project/src/main/ml-config/view-schemas), the name of the view schema is "main", and so the "main-views" directory contains the views to be created in association with this schema.
