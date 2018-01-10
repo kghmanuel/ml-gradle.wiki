@@ -1,5 +1,14 @@
 In general, tasks pre-fixed with 're', e.g. mlRedeploy, mlReloadModules, mlReloadSchemas, would involve running the undeploy tasks of its subfolders (if applicable) followed by the deploy task. 
 
+| Task | Description |
+| --- | --- |
+| mlClearModulesDatabase | Deletes potentially all of the documents in the modules database; has a property for excluding documents from deletion |
+| mlDeleteModuleTimestampsFile | Delete the properties file in the build directory that keeps track of when each module was last loaded |
+| mlExportModules | Export modules matching a URI pattern of ** (can be overridden via -PuriPattern) from the database defined by mlModulesDatabaseName (can be overridden via -PdatabaseName) to the last path defined by mlModulePaths (can be overridden via -PexportPath). For each module that cannot be exported, an error will be logged; an error will be thrown instead by setting -PlogErrors to false. |
+| mlLoadModules | Loads modules from directories defined by mlAppConfig or via a property on this task |
+| mlReloadModules | Reloads modules by first clearing the modules database and then loading modules |
+| mlWatch | Run a loop that checks for new/modified modules every second and loads any that it finds. To ignore files that are already dirty and only process new changes, include -PignoreDirty=true . |
+
 Application code under ml-modules can be loaded simply by issuing 'mlLoadModules'. This task makes use of the REST API to push resources into MarkLogic. The /v1/ext endpoint in the ML Client REST API only allows for loading one module at a time, and thus loading hundreds of modules or more can take minutes. This isn't too painful for initializing an empty modules database, but it's unacceptable during a code-test cycle. 
 
 To address this, ml-gradle keeps track of when it last loaded each module. This is done via a properties file in the "build" directory of the project (so that the properties file is not in version control). The path of the file is build/ml-last-installed-timestamp.properties. When ml-gradle tries to load a module, it first checks to see if the module's last-modified timestamp is greater than what is recorded in the properties file. If so, the module is loaded, and the properties file is updated. 
@@ -25,15 +34,6 @@ module namespace someprefix = "any:namespace";
 As long as that's the case, the feature should be able to extract the module's namespace and include it in an XQuery script that is then invoked via `xdmp:invoke`. If you run into problems with this, please file an issue and include your module's namespace declaration.
 
 Also, this doesn't work for server-side JavaScript modules yet, only XQuery. If you'd like SJS support, please file an issue for that too.
-
-| Task | Description |
-| --- | --- |
-| mlClearModulesDatabase | Deletes potentially all of the documents in the modules database; has a property for excluding documents from deletion |
-| mlDeleteModuleTimestampsFile | Delete the properties file in the build directory that keeps track of when each module was last loaded |
-| mlExportModules | Export modules matching a URI pattern of ** (can be overridden via -PuriPattern) from the database defined by mlModulesDatabaseName (can be overridden via -PdatabaseName) to the last path defined by mlModulePaths (can be overridden via -PexportPath). For each module that cannot be exported, an error will be logged; an error will be thrown instead by setting -PlogErrors to false. |
-| mlLoadModules | Loads modules from directories defined by mlAppConfig or via a property on this task |
-| mlReloadModules | Reloads modules by first clearing the modules database and then loading modules |
-| mlWatch | Run a loop that checks for new/modified modules every second and loads any that it finds. To ignore files that are already dirty and only process new changes, include -PignoreDirty=true . |
 
 ## Loading modules through a load balancer
 
