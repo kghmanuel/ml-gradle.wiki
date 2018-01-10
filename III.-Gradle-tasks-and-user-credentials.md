@@ -1,4 +1,4 @@
-ml-gradle supports different MarkLogic user accounts for the various jobs performed during a deployment. See [the sample project gradle.properties](https://github.com/marklogic-community/ml-gradle/blob/master/examples/sample-project/gradle.properties) file for an example of configuring those accounts. The [[Property Reference]] also provides information about these accounts, which are summarized below:
+ml-gradle supports different MarkLogic user accounts for the various jobs performed during a deployment. See [the sample project gradle.properties](https://github.com/marklogic-community/ml-gradle/blob/master/examples/sample-project/gradle.properties) file for an example of configuring those accounts. The [Property Reference](https://github.com/kghmanuel/ml-gradle/wiki/II.B-gradle.properties-reference) also provides information about these accounts, which are summarized below:
 
 1. mlUsername/mlPassword = default user that is used when any of the below are not specified
 1. mlRestAdminUsername/mlRestAdminPassword = for loading modules
