@@ -1,12 +1,12 @@
-[I. Quick Start](https://github.com/kghmanuel/ml-gradle/wiki/I.-Quick-Start)
+[[I. Quick Start]]
 
 This section focuses on what you need at minimum to get up and running in using ml-gradle. This includes known dependency, i.e. what you need to install prior to use of ml-gradle, along with suggested supplemental reading materials.
 
-[II.A Project layout](https://github.com/kghmanuel/ml-gradle/wiki/II.A-Project-layout)
+[[II. Project layout]]
 
 This section focuses on what files need to go where. This plugin treats several folders in a special way, thus certain conventions need to be followed.
 
-[II.B gradle.properties reference](https://github.com/kghmanuel/ml-gradle/wiki/II.B-gradle.properties-reference)
+[[II.B gradle.properties reference]]
 
 This section focuses on the available properties that you can set on gradle.properties file.
 
@@ -14,7 +14,7 @@ This section focuses on the available properties that you can set on gradle.prop
 
 This section focuses on how the previously discussed properties can be used directly on the code and configuration within the project. This includes examples on how to do so.
 
-[III. Gradle tasks and user credentials](https://github.com/kghmanuel/ml-gradle/wiki/III.-Gradle-tasks-and-user-credentials)
+[[II.C gradle.properties, tokens, files...]]
 
 This section focuses on how some of the tasks can be executed by a user with non-admin role. This enables a project to secure and allocate responsibilities to different people.
 
@@ -24,6 +24,7 @@ This section focuses on how some of the tasks can be executed by a user with non
 Unfinished sections and target content from original wiki:
 
 IV. How the plugin works
+---
 How ml gradle works
 Ignoring commands
 Configuring ml gradle
@@ -40,11 +41,13 @@ SSL with Manage and Admin servers
 Referring to a resource by its ID
 
 V. MarkLogic Features
+---
 Configuring failover
 Flexible Replication
 REST API with basic auth
 
 VI. Tool integration
+---
 Content Pump and Gradle
 Corb and Gradle
 DMSDK Tasks
@@ -54,6 +57,7 @@ Groovy shell integration
 Preparing REST API dependencies
 
 VII. ml-roxy to ml-gradle migration guide
+---
 FAQ for Roxy users
 Migrating a Roxy project to ml gradle
 Loading modules on a Roxy project
