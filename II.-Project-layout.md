@@ -32,8 +32,8 @@ Other directories and files can exist within the project but the following list 
 
 The succeeding sections will discuss the sub folders in detail. The following list provides a quick reference of the tasks to easily reflect each folder into MarkLogic:
 
-|Folder | Gradle Task
-|---|---
-|ml-config|mlDeploy
-|ml-modules|mlLoadModules
-|ml-schemas|mlLoadSchemas
+|Folder | Gradle Task|
+|---|---|
+|ml-config|mlDeploy|
+|ml-modules|mlLoadModules|
+|ml-schemas|mlLoadSchemas|
