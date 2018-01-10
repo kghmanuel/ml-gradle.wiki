@@ -14,3 +14,7 @@ But some Manage API operations - specifically, those for managing security resou
 A future version of ml-gradle will simplify this so the only connection made to port 8002 is as the mlManageUsername user (or mlUsername if mlManageUsername is not defined). And if you need to manage security resources, the user specified by mlManageUsername must have the "security" role, as required by MarkLogic.
 
 It's easy to avoid this complexity, as it's common to only use mlUsername, where this user has the "manage-admin", "rest-admin", and "security-roles". But ml-gradle should be simpler in how it uses mlAdminUsername - to only connect to the Admin server - and this will be addressed in a future version. 
+
+## Encrypting Passwords
+
+Instead of storing these passwords, e.g. mlPassword, in plaintext in gradle.properties though, you may want to retrieve them from a location where they're encrypted. A common solution for this with Gradle is to use [this Gradle credentials plugin](https://github.com/etiennestuder/gradle-credentials-plugin) for storing and retrieving encrypted credentials. [Googling on "gradle encrypted passwords"](https://www.google.com/search?q=gradle+encrypted+passwords) will return some other solutions too. 
