@@ -63,7 +63,6 @@ Additionally, files that does not end with '.json' and '.xml' are ignored.
 
 This will configure databases to be created. A minimum requirement is to specify the `database-name`. More information about database properties that can be configured is available [in the online documentation](https://docs.marklogic.com/REST/POST/manage/v2/databases). 
 
-
 ## flexrep
 ```
 flexrep
@@ -120,10 +119,13 @@ the exact host so you have precise control over where each forest is created.
 
 Group configurations are used to control cache sizes of hosts that belong to a particular group. Please refer to [knowledge base](https://help.marklogic.com/Knowledgebase/Article/View/420/18/group-level-cache-settings-based-on-ram) for recommended values relative to available memory.
 
-See [the MarkLogic docs](https://docs.marklogic.com/REST/POST/manage/v2/groups) for what a forest JSON/XML file can
+See [the MarkLogic docs](https://docs.marklogic.com/REST/POST/manage/v2/groups) for what a group JSON/XML file can
 contain.
 
 ## mimetypes
+
+See [the MarkLogic docs](https://docs.marklogic.com/REST/POST/manage/v2/mimetypes) for what a mimetype JSON/XML file can
+contain.
 
 ## security
 ```
@@ -152,6 +154,10 @@ contain.
 
 Amps are used to elevate execution privileges for a particular function. See [the MarkLogic docs](http://docs.marklogic.com/REST/POST/manage/v2/amps) for what an amp JSON/XML file can contain.
 
+### certificate-authority
+
+See [the MarkLogic docs](https://docs.marklogic.com/REST/POST/manage/v2/certificate-authorities) for details.
+
 ### certificate-templates
 
 See [the MarkLogic docs](http://docs.marklogic.com/REST/POST/manage/v2/certificate-templates) for what a certificate 
@@ -165,6 +171,19 @@ See [the MarkLogic docs](http://docs.marklogic.com/REST/POST/manage/v2/privilege
 
 See [the MarkLogic docs](http://docs.marklogic.com/REST/POST/manage/v2/protected-collections) for what a protected 
 collection JSON/XML file can contain.
+
+Note that these protected collections apply to the entire cluster and not just a single application. Make sure that these collections do not overlap with other applications hosted or that the application is the only one hosted in the target cluster.
+
+### protected-paths
+
+See [the MarkLogic docs](https://docs.marklogic.com/REST/POST/manage/v2/protected-paths) for what a protected 
+path JSON/XML file can contain.
+
+Note that these protected paths apply to the entire cluster and not just a single application. Make sure that these paths do not overlap with other applications hosted or that the application is the only one hosted in the target cluster.
+
+### query-role-sets
+
+See [the MarkLogic docs](https://docs.marklogic.com/REST/POST/manage/v2/query-rolesets) for what a query role set JSON/XML file can contain.
 
 ### roles
 This will configure the different roles that the application is expected to use. More information about database properties that can be configured is available [in the online documentation](https://docs.marklogic.com/REST/POST/manage/v2/roles). 
@@ -188,5 +207,22 @@ The downside to this approach is that you cannot run a task that updates the ser
 See [the MarkLogic docs](http://docs.marklogic.com/REST/POST/manage/v2/tasks) for what a scheduled task JSON/XML file can contain.
 
 ## temporal
+```
+temporal
+├───axes
+│       temporal-system-axis.json
+│       temporal-valid-axis.json
+│
+└───collections
+    │   temporal-collection.json
+    │
+    └───lsqt
+            temporal-collection.json
+```
+See [the MarkLogic docs](https://docs.marklogic.com/REST/POST/manage/v2/databases/[id-or-name]/temporal/axes) for what a temporal axis JSON/XML file can contain.
+See [the MarkLogic docs](https://docs.marklogic.com/REST/POST/manage/v2/databases/[id-or-name]/temporal/collections) for what a temporal collection JSON/XML file can contain.
+See [the MarkLogic docs](https://docs.marklogic.com/REST/PUT/manage/v2/databases/[id-or-name]/temporal/collections/lsqt/properties@collection=[name]) for what a temporal lsqt JSON/XML file can contain.
 
 ## triggers
+
+See [the MarkLogic docs](https://docs.marklogic.com/REST/POST/manage/v2/databases/[id-or-name]/triggers) for what a triggers JSON/XML file can contain.
