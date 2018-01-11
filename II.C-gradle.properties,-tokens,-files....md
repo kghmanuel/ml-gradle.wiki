@@ -44,6 +44,14 @@ NEW in version 3.2.0 - as described on the [[Configuring payloads]] page, all Gr
 
 Thus, in 3.2.0, with mlPropsAsTokens and mlReplaceTokensInModules both defaulting to true, the default behavior is that all Gradle properties are used as tokens (with "%%" as the default prefix and suffix), and these tokens will be replaced in modules if they exist. 
 
+# Referring to a resource by its ID
+
+In some cases, a resource - such as an app server - must refer to another resource - such as a certificate template - by its MarkLogic-generated ID instead of by the resource name. This creates a problem - what value do you put into the app server config file for the "ssl-certificate-template" field?
+
+See how [ml-app-deployer supports this](https://github.com/marklogic-community/ml-app-deployer/wiki/Referring-to-a-resource-by-its-ID). 
+
+The sample-project [includes an example of this too](https://github.com/marklogic-community/ml-gradle/blob/master/examples/sample-project/src/main/ml-config/servers/xdbc-server.xml). 
+
 # Examples
 ## databases
 ```
