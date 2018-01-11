@@ -64,4 +64,4 @@ Testing is a good example of something that's within the scope of Gradle, but no
 
 ## What's the equivalent of the Roxy capture command?
 
-See [[Exporting resources]] for something similar to "capture". And see the guide for [[VII. ml‐roxy to ml‐gradle]]. 
+See [[Exporting resources]] for something similar to "capture". And see the guide for [[VII.A ml‐roxy to ml‐gradle]]. 
