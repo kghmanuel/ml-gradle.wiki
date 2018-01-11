@@ -23,41 +23,26 @@ This section focuses on how some of the tasks can be executed by a user with non
 
 Unfinished sections and target content from original wiki:
 
-IV. How the plugin works
----
-How ml gradle works
-Ignoring commands
-Configuring ml gradle
-Referring to a resource by its ID
-ml gradle 1 tasks
-Upgrading ml gradle
-Offline support
-Writing a task that talks to a different port
-Writing your own command
-Writing your own management task
-Generating Eclipse files
-Setup Test Resources
-SSL with Manage and Admin servers
-Referring to a resource by its ID
+[[IV.A About the plugin]] 
 
-V. MarkLogic Features
----
-Configuring failover
-Flexible Replication
-REST API with basic auth
+Focuses on how the plugin works and how to upgrade the plugin should a new version become available.
 
-VI. Tool integration
----
-Content Pump and Gradle
-Corb and Gradle
-DMSDK Tasks
-Exporting data
-Exporting resources
-Groovy shell integration
-Preparing REST API dependencies
+[[IV.B Offline project support]]
 
-VII. ml-roxy to ml-gradle migration guide
----
-FAQ for Roxy users
-Migrating a Roxy project to ml gradle
-Loading modules on a Roxy project
+Discusses how you can package your project for offline use and deployment.
+
+V. Tool integration
+Focuses on integration of ml-gradle with existing MarkLogic tools like Corb2, DMSDK, and MLCP.
+1. [[Content Pump and Gradle]]
+1. [[Corb and Gradle]]
+1. [[DMSDK Tasks]]
+1. [[Exporting data]]
+1. [[Exporting resources]]
+1. [[Groovy shell integration]]
+1. [[Preparing REST API dependencies]]
+
+* will just use the existing wiki, and just maybe add a 'V. ' prefix for sorting
+
+[[VI.A ml‐roxy to ml‐gradle]] and [[VI.B FAQ for Roxy users]]
+
+Focuses on concerns of existing ml-roxy users planning to shift their project to use ml-gradle.
