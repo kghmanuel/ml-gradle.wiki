@@ -8,3 +8,15 @@ From a high level, here's how ml-gradle works:
 1. Once Gradle has finished executing MLP, all the ml-app-deployer objects and tasks are ready for use. 
 
 A huge benefit of Gradle is that you can write any Groovy code you want in build.gradle, so you can make ml-gradle do just about anything you want to do - see the [[FAQ|Home]] in this project for more info on extending ml-gradle. 
+
+# Upgrading ml gradle
+
+In general, upgrading ml-gradle is trivial and is upgraded like any other Gradle plugin - just change the version number in your build.gradle file, e.g.:
+```
+plugins {
+  id "com.marklogic.ml-gradle" version "change this!"
+}
+```
+The only other thing to take into consideration is if any change listed in the [release notes](https://github.com/marklogic-community/ml-gradle/releases) will cause issues for your project. 
+
+See [the Gradle docs](https://docs.gradle.org/3.4.1/userguide/plugins.html) for more info on Gradle plugins. 
