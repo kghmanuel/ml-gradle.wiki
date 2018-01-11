@@ -19,7 +19,18 @@ These properties are used by a variety of tasks and commands.
 | mlTokenSuffix || when mlPropsAsTokens is set to true, the default suffix is "%%". Set this property to override that suffix.| 3.2.0
 | mlUsername |admin| The default MarkLogic username for any call to MarkLogic. Depending on the task, can be overridden by mlRestAdminUsername, mlManageUsername, mlAppServicesUsername, or mlAdminUsername. |
 
-# Manage server connection properties
+# Connection properties
+
+In version 3.0.0, you can setup a simple SSL context while connecting to the Manage and/or Admin app servers by setting the appropriate properties below to true:
+
+- mlManageSimpleSsl 
+- mlAdminSimpleSsl
+
+Under the hood, this uses the SSLContextBuilder class in HttpClient to construct an SSLContext that trusts every request. That SSLContext is then used by the RestTemplate object that is used to connect to either the Manage or Admin app server.
+
+If you need to setup an SSL connection in a differ manner, please see [this ticket](https://github.com/marklogic-community/ml-gradle/issues/201) for an example of doing so within the build.gradle file. [This article](http://www.baeldung.com/httpclient-ssl) may help as well. 
+
+## Manage server connection properties
 
 These properties are used for connecting to the Manage app server that by default is on port 8002.
 
@@ -33,7 +44,7 @@ These properties are used for connecting to the Manage app server that by defaul
 | mlManageSimpleSsl |false| Use a simple SSL context when connecting to the Manage server.| 3.0.0
 | mlManageUsername |mlUsername| MarkLogic user for operations that require the MarkLogic "manage-admin" role. Used for all Management API operations except those that require the security role; mlAdminUsername is used for those (see that property for more information). |
 
-# Admin server connection properties
+## Admin server connection properties
 
 These properties are used for connecting to the Admin server that by default is on port 8001. [Some Manage API endpoints](http://docs.marklogic.com/REST/management/admin) are exposed on port 8001 instead of port 8002. 
 
@@ -46,7 +57,7 @@ These properties are used for connecting to the Admin server that by default is 
 | mlAdminSimpleSsl |false| Use a simple SSL context when connecting to the Admin server.| 3.0.0
 | mlAdminUsername |mlUsername| MarkLogic user for connecting to the Admin server on port 8001. In addition, as of version 3.2.1, some commands in ml-gradle use this user - specifically, those for creating security resources. This is because those commands require that the MarkLogic user have the "security" role. If the user identified by mlManageUsername has the "security" role, then mlAdminUsername does not need to be set.|
 
-# App-Services server connection properties
+## App-Services server connection properties
 
 These properties are used for connecting to the App-Services server that by default is on port 8000. The App-Services server is used for loading modules into an application's modules database.
 
@@ -61,7 +72,7 @@ These properties are used for connecting to the App-Services server that by defa
 | mlAppServicesSimpleSsl || Set to "true" to use a simple SSL connection (a simple SSL context and the "ANY" hostname verifier) when connecting to the App-Services server. See [Loading modules via SSL](https://github.com/marklogic-community/ml-gradle/wiki/Loading-modules-via-SSL) for more information on configuring an SSL connection. | 3.0.0
 | mlAppServicesUsername |mlUsername| MarkLogic user for connecting to the App-Services server. |
 
-# REST API server connection properties
+## REST API server connection properties
 
 If your application has a REST API server, these properties are used to connect to it, most often for loading REST API modules such as options, services, and transforms.
 
