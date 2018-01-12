@@ -40,6 +40,7 @@ Focuses on integration of ml-gradle with existing MarkLogic tools like Corb2, DM
 1. [[Exporting resources]]
 1. [[Groovy shell integration]]
 1. [[Preparing REST API dependencies]]
+1. [[Setup Test Resources]]
 
 * will just use the existing wiki, and just maybe add a 'V. ' prefix for sorting
 
