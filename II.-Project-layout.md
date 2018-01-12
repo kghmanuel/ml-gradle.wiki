@@ -30,10 +30,81 @@ project_root
 
 Other directories and files can exist within the project but the following list are treated in a special way by this gradle plugin. 
 
-The succeeding sections will discuss the sub folders in detail. The following list provides a quick reference of the tasks to easily reflect each folder into MarkLogic:
+The following list provides a quick reference of the tasks to easily reflect each folder into MarkLogic:
 
 |Folder | Gradle Task|
 |---|---|
 |ml-config|mlDeploy|
 |ml-modules|mlLoadModules|
 |ml-schemas|mlLoadSchemas|
+
+A project that makes use of all the MarkLogic resources would have a structure similar to the following:
+```
+src
+└───main
+    ├───ml-config
+    │   ├───alert
+    │   │   └───configs
+    │   │       ├───sample-alert-config-actions
+    │   │       └───sample-alert-config-rules
+    │   ├───cpf
+    │   │   ├───cpf-configs
+    │   │   ├───domains
+    │   │   └───pipelines
+    │   ├───databases
+    │   ├───flexrep
+    │   │   ├───configs
+    │   │   │   └───flexrep-example-domain-targets
+    │   │   ├───master
+    │   │   │   ├───cpf
+    │   │   │   │   ├───cpf-configs
+    │   │   │   │   ├───domains
+    │   │   │   │   └───pipelines
+    │   │   │   ├───flexrep
+    │   │   │   │   └───configs
+    │   │   │   │       └───master-domain-targets
+    │   │   │   └───servers
+    │   │   └───replica
+    │   │       ├───cpf
+    │   │       │   ├───cpf-configs
+    │   │       │   ├───domains
+    │   │       │   └───pipelines
+    │   │       ├───flexrep
+    │   │       │   └───configs
+    │   │       │       └───replica-domain-targets
+    │   │       └───servers
+    │   ├───forests
+    │   │   └───custom-forest-example-content
+    │   ├───groups
+    │   ├───mimetypes
+    │   ├───security
+    │   │   ├───amps
+    │   │   ├───certificate-templates
+    │   │   ├───external-security
+    │   │   ├───privileges
+    │   │   ├───protected-collections
+    │   │   ├───roles
+    │   │   └───users
+    │   ├───servers
+    │   ├───tasks
+    │   ├───temp
+    │   ├───temporal
+    │   │   ├───axes
+    │   │   └───collections
+    │   │       └───lsqt
+    │   ├───triggers
+    │   └───view-schemas
+    │       └───main-views
+    ├───ml-modules
+    │   ├───ext
+    │   ├───options
+    │   ├───root
+    │   ├───services
+    │   ├───transforms
+    │   └───ui
+    └───ml-schemas
+        ├───redactionRules
+        └───tde
+```
+
+More information about each of the folders listed above are available at [[II.A.1 ml‐config]], [[II.A.2 ml‐modules]], and [[II.A.3 ml‐schemas]]
