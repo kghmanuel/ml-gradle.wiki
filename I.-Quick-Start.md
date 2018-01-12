@@ -1,6 +1,6 @@
 ## What you need
 
-1. [Gradle](https://gradle.org/install)
+1. [Install Gradle](https://gradle.org/install)
     - consider at least skimming through some of the following Gradle docs to get a little familiar with it:
         - [Gradle overview](https://docs.gradle.org/3.4.1/userguide/overview.html)
         - [Using Gradle from the command line](https://docs.gradle.org/3.4.1/userguide/tutorial_gradle_command_line.html)
@@ -8,7 +8,7 @@
         - [The Gradle build environment and how properties are used](https://docs.gradle.org/3.4.1/userguide/build_environment.html)
         - [How to write custom Gradle tasks](https://guides.gradle.org/writing-gradle-tasks/)
 
-2. [MarkLogic](https://developer.marklogic.com/products)
+2. [Install MarkLogic](https://developer.marklogic.com/products)
     - At least MarkLogic 8.0-4 
     - This tutorial assumes you have installed MarkLogic on localhost.
 
@@ -23,8 +23,9 @@
 
 **build.gradle**
 ```
-plugins { 
-  id "com.marklogic.ml-gradle" version "3.3.0"
+plugins {
+  id "net.saliman.properties" version "1.4.6"
+  id "com.marklogic.ml-gradle" version "3.3.0" 
 }
 ```
 Above is a Groovy snippet to declare we are using the ml-gradle plugin. ([why Groovy?](https://docs.gradle.org/3.4.1/userguide/overview.html#sec:why_groovy))
