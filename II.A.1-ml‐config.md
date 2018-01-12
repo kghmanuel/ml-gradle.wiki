@@ -37,16 +37,17 @@ Some naming conventions are expected. An alert's rules need to be added inside a
 
 ## cpf
 ```
-cpf
-├───cpf-configs
-│       sample-cpf-config.json
-│
-├───domains
-│       sample-domain.json
-│
-└───pipelines
-        sample-pipeline.json
-        status-change-handling.xml
+ml-config
+└───cpf
+    ├───cpf-configs
+    │       sample-cpf-config.json
+    │
+    ├───domains
+    │       sample-domain.json
+    │
+    └───pipelines
+            sample-pipeline.json
+            status-change-handling.xml
 ```
 More information about CPF is available in the [MarkLogic docs](https://docs.marklogic.com/guide/cpf/overview). A working example is available in the [examples](https://github.com/marklogic-community/ml-gradle/tree/master/examples/cpf-project) of this project.
 
@@ -103,11 +104,13 @@ It's recommended that each xml configuration's name would match the `domain-name
 
 ## forests
 ```
-│   content-forest.json
-│
-└───custom-forest-example-content
-        custom-forests.json
-        single-custom-forest.json
+ml-config
+└───forests
+    │   content-forest.json
+    │
+    └───custom-forest-example-content
+            custom-forests.json
+            single-custom-forest.json
 ```
 Unless completely necessary, we recommend creating forests using the property approach, i.e. to make use of [gradle.properties](https://github.com/kghmanuel/ml-gradle/wiki/II.B-gradle.properties-reference#database-and-forest-properties). If high level of control over forest creation is needed, the following section will help.
 
@@ -153,35 +156,37 @@ contain.
 
 ## security
 ```
-├───amps
-│       amp-1.json
-│
-├───certificate-authorities
-│       template-1.xml
-│
-├───certificate-templates
-│       template-1.xml
-│
-├───external-security
-│       external-security-1.xml.old
-│
-├───privileges
-│       my-privilege.json
-│
-├───protected-collections
-│       my-collection.json
-│
-├───protected-paths
-│       my-path.json
-│
-├───query-rolesets
-│       my-path.json
-│
-├───roles
-│       my-app-role.json
-│
-└───users
-        my-user.json
+ml-config
+└───security
+    ├───amps
+    │       amp-1.json
+    │
+    ├───certificate-authorities
+    │       template-1.xml
+    │
+    ├───certificate-templates
+    │       template-1.xml
+    │
+    ├───external-security
+    │       external-security-1.xml.old
+    │
+    ├───privileges
+    │       my-privilege.json
+    │
+    ├───protected-collections
+    │       my-collection.json
+    │
+    ├───protected-paths
+    │       my-path.json
+    │
+    ├───query-rolesets
+    │       my-path.json
+    │
+    ├───roles
+    │       my-app-role.json
+    │
+    └───users
+            my-user.json
 ```
 ### amps
 
